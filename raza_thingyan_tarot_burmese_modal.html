@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raza Thingyan Tarot — Velvet Night</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Noto Sans Myanmar, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Velvet Night & Thin Gold Theme Variables */
+        :root {
+            --velvet-deep: #0b0613;
+            --velvet-mid: #160c26;
+            --velvet-light: #24143c;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #997a15;
+            --gold-glow: rgba(212, 175, 55, 0.35);
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+            background: radial-gradient(circle at 50% 25%, var(--velvet-light) 0%, var(--velvet-mid) 45%, var(--velvet-deep) 100%);
+            color: #f4efe6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+        .font-myanmar { font-family: 'Noto Sans Myanmar', sans-serif; }
+
+        /* Shimmering Star/Dust Canvas */
+        #starfield {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Thin Gold Borders & Glows */
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.55);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #c59b27 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.85) 50%, transparent 100%);
+        }
+
+        /* Mode Selector Pills */
+        .mode-pill {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(15, 9, 25, 0.65);
+            color: #d8ccb8;
+            transition: all 0.25s ease;
+        }
+        .mode-pill:hover {
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+        }
+        .mode-pill.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(153, 122, 21, 0.22));
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Primary Action Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #b58d1e 100%);
+            color: #0d0714;
+            border: 1px solid #f3e5ab;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 26px rgba(212, 175, 55, 0.45);
+            background: linear-gradient(135deg, #e5c65c 0%, #c79f2a 100%);
+        }
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        .btn-ghost-gold {
+            background: rgba(15, 9, 25, 0.55);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            transition: all 0.25s ease;
+        }
+        .btn-ghost-gold:hover {
+            border-color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.14);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        /* 3D Tarot Card Flip Mechanics */
+        .card-slot {
+            perspective: 1200px;
+            width: 165px;
+            height: 278px;
+            cursor: pointer;
+            animation: dealIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (min-width: 640px) {
+            .card-slot {
+                width: 185px;
+                height: 310px;
+            }
+        }
+
+        @keyframes dealIn {
+            0% {
+                opacity: 0;
+                transform: translateY(45px) scale(0.86) rotate(-4deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.85s cubic-bezier(0.4, 0.0, 0.2, 1), box-shadow 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .card-slot.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-slot:hover .card-inner {
+            box-shadow: 0 0 26px rgba(212, 175, 55, 0.45);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Card Back — Deep Indigo Velvet & Ornate Gold Linework */
+        .card-back {
+            background: linear-gradient(145deg, #160c28 0%, #0d0718 100%);
+            border: 1.5px solid var(--gold-primary);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.78);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+
+        /* Card Front — Clean Rider-Waite Styled Emblem Face */
+        .card-front {
+            transform: rotateY(180deg);
+            background: linear-gradient(180deg, #1a102b 0%, #0f071c 100%);
+            border: 1.5px solid var(--gold-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+            box-shadow: inset 0 0 18px rgba(212, 175, 55, 0.08);
+        }
+
+        /* Reversed Orientation 180-degree Rotation */
+        .card-face-rotated {
+            transform: rotate(180deg);
+        }
+
+        /* Subtle Tap Hint on Flipped Cards */
+        .card-slot.flipped .tap-detail-hint {
+            opacity: 0.75;
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            background: rgba(5, 2, 10, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: opacity 0.28s ease;
+        }
+        .modal-panel {
+            background: radial-gradient(circle at 50% 0%, #24143d 0%, #11081f 75%);
+            border: 1px solid var(--gold-primary);
+            box-shadow: 0 0 42px rgba(212, 175, 55, 0.28), 0 22px 55px rgba(0, 0, 0, 0.85);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between selection:bg-amber-500/30 selection:text-amber-100">
+
+    <!-- Shimmering Velvet Night Starfield -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Main Container -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col items-center flex-1">
+
+        <!-- Header -->
+        <header class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <div class="flex items-center justify-center gap-3 mb-2 opacity-90">
+                <span class="text-xs tracking-[0.35em] text-[#d4af37] uppercase font-cinzel">✦ Rider-Waite 78-Card Deck ✦</span>
+            </div>
+            <h1 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.12em] gold-text drop-shadow-sm mb-3">
+                RAZA THINGYAN TAROT
+            </h1>
+            <p class="font-cormorant italic text-lg sm:text-xl text-[#e2d6c1]/85 tracking-wide">
+                Focus on your question &amp; let the cards reveal your path
+            </p>
+            <div class="gold-divider w-48 sm:w-64 mx-auto mt-5"></div>
+        </header>
+
+        <!-- Controls Section -->
+        <section class="w-full max-w-xl mx-auto mb-7 sm:mb-9 flex flex-col items-center gap-5">
+            <!-- Draw Count Selector (1 to 5) -->
+            <div class="flex flex-col items-center gap-2.5 w-full">
+                <span class="font-cinzel text-[11px] uppercase tracking-[0.25em] text-[#d4af37]/90">
+                    Select Number of Cards (1 – 5)
+                </span>
+                <div class="flex items-center justify-center gap-2.5 sm:gap-3" role="group" aria-label="Draw count selector">
+                    <button type="button" data-count="1" class="mode-pill active w-11 h-11 sm:w-12 sm:h-12 rounded-full font-cinzel font-semibold text-sm sm:text-base flex items-center justify-center cursor-pointer">1</button>
+                    <button type="button" data-count="2" class="mode-pill w-11 h-11 sm:w-12 sm:h-12 rounded-full font-cinzel font-semibold text-sm sm:text-base flex items-center justify-center cursor-pointer">2</button>
+                    <button type="button" data-count="3" class="mode-pill w-11 h-11 sm:w-12 sm:h-12 rounded-full font-cinzel font-semibold text-sm sm:text-base flex items-center justify-center cursor-pointer">3</button>
+                    <button type="button" data-count="4" class="mode-pill w-11 h-11 sm:w-12 sm:h-12 rounded-full font-cinzel font-semibold text-sm sm:text-base flex items-center justify-center cursor-pointer">4</button>
+                    <button type="button" data-count="5" class="mode-pill w-11 h-11 sm:w-12 sm:h-12 rounded-full font-cinzel font-semibold text-sm sm:text-base flex items-center justify-center cursor-pointer">5</button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+                <button id="shuffleBtn" type="button" class="btn-gold px-7 py-3 rounded-full font-cinzel text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase cursor-pointer">
+                    Shuffle &amp; Draw
+                </button>
+                <button id="revealAllBtn" type="button" class="btn-ghost-gold hidden px-5 py-3 rounded-full font-cinzel text-xs tracking-[0.16em] uppercase cursor-pointer">
+                    Reveal All
+                </button>
+                <button id="resetBtn" type="button" class="btn-ghost-gold hidden px-5 py-3 rounded-full font-cinzel text-xs tracking-[0.16em] uppercase cursor-pointer">
+                    New Reading
+                </button>
+            </div>
+        </section>
+
+        <!-- Status / Guidance Prompt -->
+        <div id="statusPrompt" class="text-center font-myanmar text-sm sm:text-base text-[#f3e5ab]/85 mb-6 min-h-[28px] transition-opacity duration-300 px-2">
+            ကတ်အရေအတွက် (၁ မှ ၅) ကို ရွေးချယ်ပြီး Shuffle &amp; Draw ခလုတ်ကို နှိပ်ပါ။
+        </div>
+
+        <!-- Spread / Card Stage -->
+        <main id="cardStage" class="w-full flex flex-wrap items-center justify-center gap-5 sm:gap-7 min-h-[320px] py-2">
+            <!-- Initial Idle Mystical Deck Preview -->
+            <div id="idleDeck" class="flex flex-col items-center justify-center opacity-95 transition-all duration-500">
+                <div class="relative w-[165px] h-[278px] sm:w-[185px] sm:h-[310px]">
+                    <div class="absolute inset-0 rounded-xl gold-border bg-[#12091f] translate-x-2.5 translate-y-2 opacity-40"></div>
+                    <div class="absolute inset-0 rounded-xl gold-border bg-[#12091f] -translate-x-2 translate-y-1 opacity-60"></div>
+                    <div id="idleTopCard" class="card-face card-back rounded-xl relative w-full h-full"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full text-center py-6 px-4 text-xs text-[#c7b89c]/60 font-cinzel tracking-[0.2em]">
+        ✦ Velvet Night &bull; Trust Your Intuition ✦
+    </footer>
+
+    <!-- Detail Modal (Strictly in BURMESE when clicking an ALREADY FLIPPED card) -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop opacity-0" role="dialog" aria-modal="true" aria-labelledby="modalCardTitle">
+        <div id="modalPanel" class="modal-panel relative w-full max-w-md rounded-2xl p-6 sm:p-7 transform scale-95 opacity-0 max-h-[90vh] overflow-y-auto">
+            <!-- Thin Gold Corner Accents -->
+            <div class="pointer-events-none absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t border-l border-[#d4af37]/75"></div>
+            <div class="pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t border-r border-[#d4af37]/75"></div>
+            <div class="pointer-events-none absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b border-l border-[#d4af37]/75"></div>
+            <div class="pointer-events-none absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b border-r border-[#d4af37]/75"></div>
+
+            <!-- Close Button -->
+            <button id="closeModalBtn" type="button" aria-label="ပိတ်ရန်" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#d4af37]/45 text-[#f3e5ab] hover:bg-[#d4af37]/20 flex items-center justify-center transition cursor-pointer">
+                ✕
+            </button>
+
+            <!-- Modal Header -->
+            <div class="text-center pr-5 pl-5 mb-5">
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
+                    <span id="modalArcana" class="font-myanmar text-[11px] tracking-wide text-[#d4af37]/90">မေဂျာ အာကာနာ</span>
+                    <span class="text-[#d4af37]/40">&bull;</span>
+                    <span id="modalOrientationBadge" class="font-myanmar text-[11px] px-2.5 py-0.5 rounded-full border font-medium">အတည့်</span>
+                </div>
+                <h2 id="modalCardTitle" class="font-cinzel text-2xl sm:text-[26px] font-bold gold-text tracking-wide leading-snug">
+                    The Fool
+                </h2>
+                <p id="modalCardNameMM" class="font-myanmar text-base text-[#f1e7d5]/90 mt-1">
+                    အရူးလေး (ခရီးသည်သစ်)
+                </p>
+                <div class="gold-divider w-40 mx-auto mt-3.5"></div>
+            </div>
+
+            <!-- Burmese Metadata Grid -->
+            <div class="grid grid-cols-2 gap-3 mb-5 font-myanmar">
+                <div class="rounded-xl p-3 bg-[#0b0613]/75 border border-[#d4af37]/25 text-center">
+                    <div class="text-[11px] text-[#d4af37]/85 mb-1">စိုးမိုးဂြိုဟ်</div>
+                    <div id="modalPlanet" class="text-sm font-medium text-[#f5efe4]">ယူရေးနပ်စ်ဂြိုဟ်</div>
+                </div>
+                <div class="rounded-xl p-3 bg-[#0b0613]/75 border border-[#d4af37]/25 text-center">
+                    <div class="text-[11px] text-[#d4af37]/85 mb-1">ဓာတ်</div>
+                    <div id="modalElement" class="text-sm font-medium text-[#f5efe4]">လေဓာတ်</div>
+                </div>
+                <div class="rounded-xl p-3 bg-[#0b0613]/75 border border-[#d4af37]/25 text-center">
+                    <div class="text-[11px] text-[#d4af37]/85 mb-1">ရာသီခွင်</div>
+                    <div id="modalZodiac" class="text-sm font-medium text-[#f5efe4]">ကုံရာသီ</div>
+                </div>
+                <div class="rounded-xl p-3 bg-[#0b0613]/75 border border-[#d4af37]/25 text-center">
+                    <div class="text-[11px] text-[#d4af37]/85 mb-1">ဟုတ် / မဟုတ်</div>
+                    <div id="modalYesNo" class="text-sm font-semibold text-[#f3e5ab]">ဟုတ်သည်</div>
+                </div>
+            </div>
+
+            <!-- Concept / Meaning in Burmese -->
+            <div class="rounded-xl p-4 bg-[#0b0613]/85 border border-[#d4af37]/30 font-myanmar">
+                <div class="text-xs text-[#d4af37] font-semibold mb-2">
+                    အဓိက သဘောတရားနှင့် အဓိပ္ပာယ်
+                </div>
+                <p id="modalConcept" class="text-[15px] leading-[1.85] text-[#f3ebde]">
+                    အစပြုမှုအသစ်များ၊ ယုံကြည်မှုအပြည့်ဖြင့် စွန့်စားခြင်းနှင့် အနာဂတ်အတွက် အခွင့်အလမ်းကောင်းများ ပွင့်လန်းလာခြင်းကို ဖော်ပြပါသည်။
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. BURMESE TRANSLATION DICTIONARIES
+           ===================================================================== */
+        const ELEMENT_MM = {
+            Fire: "မီးဓာတ်",
+            Water: "ရေဓာတ်",
+            Air: "လေဓာတ်",
+            Earth: "မြေဓာတ်"
+        };
+
+        const SUIT_LABEL_MM = {
+            Major: "မေဂျာ အာကာနာ",
+            Wands: "မိုင်နာ အာကာနာ (တုတ်ချောင်းများ)",
+            Cups: "မိုင်နာ အာကာနာ (ခွက်များ)",
+            Swords: "မိုင်နာ အာကာနာ (ဓားများ)",
+            Pentacles: "မိုင်နာ အာကာနာ (ဒင်္ဂါးများ)"
+        };
+
+        const YES_NO_MM = {
+            "Yes": "ဟုတ်သည်",
+            "No": "မဟုတ်ပါ",
+            "Maybe": "မသေချာပါ"
+        };
+
+        /* =====================================================================
+           2. COMPLETE 78-CARD RIDER-WAITE TAROT DECK (WITH BURMESE DETAILS)
+           ===================================================================== */
+        const TAROT_DECK = [
+            // --- 22 MAJOR ARCANA ---
+            {
+                name: "The Fool", mmName: "ခရီးသည်သစ်", suit: "Major", numeral: "0",
+                planet: "ယူရေးနပ်စ်ဂြိုဟ်", element: "Air", zodiac: "ကုံရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "အစပြုမှုအသစ်များ၊ ယုံကြည်မှုအပြည့်ဖြင့် စွန့်စားလိုစိတ်၊ အပြစ်ကင်းစင်ခြင်းနှင့် မသိသေးသော အနာဂတ်ကို စိတ်အားထက်သန်စွာ လက်ခံကြိုဆိုခြင်း။",
+                conceptReversed: "မဆင်မခြင် လုပ်ဆောင်မိခြင်း၊ အတွေ့အကြုံနည်းပါးခြင်း၊ တွေဝေခြင်းနှင့် သတိပေးချက်များကို လျစ်လျူရှုမိတတ်ခြင်း။"
+            },
+            {
+                name: "The Magician", mmName: "မှော်ဆရာ", suit: "Major", numeral: "I",
+                planet: "ဗုဒ္ဓဟူးဂြိုဟ်", element: "Air", zodiac: "မေထုန် / ကန်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "စိတ်ဆန္ဒပြင်းပြမှု၊ အရည်အချင်းပြည့်ဝမှု၊ အိပ်မက်များကို လက်တွေ့အကောင်အထည်ဖော်နိုင်စွမ်းနှင့် ကိုယ်ပိုင်စွမ်းအားကို အပြည့်အဝ အသုံးချနိုင်ခြင်း။",
+                conceptReversed: "လှည့်စားမှုများ၊ အာရုံပျံ့လွင့်နေခြင်း၊ မိမိအရည်အချင်းကို အပြည့်အဝ မသုံးနိုင်သေးခြင်းနှင့် ဦးတည်ချက် ပျောက်ဆုံးခြင်း။"
+            },
+            {
+                name: "The High Priestess", mmName: "ဘုရားကျောင်းဆရာမကြီး", suit: "Major", numeral: "II",
+                planet: "လ (တနင်္လာ)", element: "Water", zodiac: "ကရကဋ်ရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "No",
+                conceptUpright: "အာရုံခံစားနိုင်စွမ်း (Intuition)၊ လျှို့ဝှက်နက်နဲမှု၊ စိတ်အေးချမ်းငြိမ်သက်မှုနှင့် မိမိ၏ အတွင်းစိတ်အသံကို ယုံကြည်စွာ နားထောင်သင့်ခြင်း။",
+                conceptReversed: "မိမိအလိုလိုသိစိတ်ကို လျစ်လျူရှုခြင်း၊ ဖုံးကွယ်ထားသော လျှို့ဝှက်ချက်များနှင့် စိတ်ပိုင်းဆိုင်ရာ ရှုပ်ထွေးနေခြင်း။"
+            },
+            {
+                name: "The Empress", mmName: "ဧကရီမိဖုရား", suit: "Major", numeral: "III",
+                planet: "သောကြာဂြိုဟ်", element: "Earth", zodiac: "ပြိဿ / တူရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "ပေါကြွယ်ဝခြင်း၊ မိခင်စိတ်နှင့် နွေးထွေးစွာ ပြုစုပျိုးထောင်ခြင်း၊ တီထွင်ဖန်တီးနိုင်စွမ်းနှင့် အလှတရား၊ တိုးတက်ဖွံ့ဖြိုးမှု။",
+                conceptReversed: "ဖန်တီးနိုင်စွမ်း ရပ်တန့်နေခြင်း၊ မိမိကိုယ်ကို ဂရုစိုက်ရန် မေ့လျော့ခြင်းနှင့် သူတစ်ပါးအပေါ် အလွန်အကျွံ မှီခိုနေမိခြင်း။"
+            },
+            {
+                name: "The Emperor", mmName: "ဧကရာဇ်ဘုရင်", suit: "Major", numeral: "IV",
+                planet: "အင်္ဂါဂြိုဟ်", element: "Fire", zodiac: "မိဿရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ဩဇာအာဏာ၊ စည်းကမ်းစနစ်ကျမှု၊ တည်ငြိမ်ခိုင်မာမှု၊ ခေါင်းဆောင်မှုကောင်းနှင့် ဘဝကို စနစ်တကျ တည်ဆောက်နိုင်ခြင်း။",
+                conceptReversed: "တင်းကျပ်လွန်းခြင်း၊ အာဏာရှင်ဆန်ခြင်း၊ ခေါင်းမာခြင်းနှင့် စည်းကမ်းမရှိ ဖြစ်နေတတ်ခြင်း။"
+            },
+            {
+                name: "The Hierophant", mmName: "ဘာသာရေးဆရာကြီး", suit: "Major", numeral: "V",
+                planet: "သောကြာဂြိုဟ်", element: "Earth", zodiac: "ပြိဿရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ရိုးရာအစဉ်အလာ၊ ပညာရှိဆရာသမား၏ လမ်းညွှန်မှု၊ စိတ်ပိုင်းဆိုင်ရာ ယုံကြည်ချက်နှင့် စည်းမျဉ်းစည်းကမ်းများကို လိုက်နာခြင်း။",
+                conceptReversed: "အစဉ်အလာဟောင်းများမှ ခွဲထွက်လိုစိတ်၊ ကိုယ်ပိုင်ယုံကြည်ချက်ကို ဦးစားပေးခြင်းနှင့် တင်းကျပ်သော စည်းကမ်းများကို ဆန့်ကျင်ခြင်း။"
+            },
+            {
+                name: "The Lovers", mmName: "ချစ်သူနှစ်ဦး", suit: "Major", numeral: "VI",
+                planet: "ဗုဒ္ဓဟူးဂြိုဟ်", element: "Air", zodiac: "မေထုန်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "စိတ်တူကိုယ်တူ ပေါင်းစည်းခြင်း၊ နက်ရှိုင်းသော ချစ်ခြင်းမေတ္တာ၊ သဟဇာတဖြစ်မှုနှင့် ဘဝ၏ အရေးပါသော ရွေးချယ်မှုတစ်ခု။",
+                conceptReversed: "သဟဇာတ မဖြစ်ခြင်း၊ ဆက်ဆံရေးတွင် တင်းမာမှုရှိခြင်းနှင့် အရေးကြီးသော ဆုံးဖြတ်ချက်များကို ရှောင်လွှဲနေခြင်း။"
+            },
+            {
+                name: "The Chariot", mmName: "စစ်ရထား", suit: "Major", numeral: "VII",
+                planet: "လ (တနင်္လာ)", element: "Water", zodiac: "ကရကဋ်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "စိတ်ဓာတ်ခိုင်မာမှုကြောင့် အောင်ပွဲခံခြင်း၊ မိမိကိုယ်ကို ထိန်းချုပ်နိုင်စွမ်းနှင့် အတားအဆီးများကို ကျော်ဖြတ်၍ ရှေ့ဆက်တိုးတက်ခြင်း။",
+                conceptReversed: "ဦးတည်ချက် ပျောက်ဆုံးခြင်း၊ စိတ်လိုက်မာန်ပါ ဖြစ်ခြင်းနှင့် တိုးတက်မှုများ နှောင့်နှေးနေခြင်း။"
+            },
+            {
+                name: "Strength", mmName: "ခွန်အား", suit: "Major", numeral: "VIII",
+                planet: "နေ (တနင်္ဂနွေ)", element: "Fire", zodiac: "သိဟ်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "သတ္တိနှင့် ခံနိုင်ရည်၊ ကြင်နာမှုဖြင့် စိတ်ရှည်သည်းခံခြင်းနှင့် နူးညံ့သိမ်မွေ့စွာ အခြေအနေကို ထိန်းချုပ်အောင်မြင်ခြင်း။",
+                conceptReversed: "မိမိကိုယ်ကို ယုံကြည်မှု အားနည်းခြင်း၊ စိတ်ဓာတ်ကျဆင်းခြင်းနှင့် စိတ်မရှည် ဖြစ်နေတတ်ခြင်း။"
+            },
+            {
+                name: "The Hermit", mmName: "ရသေ့ကြီး", suit: "Major", numeral: "IX",
+                planet: "ဗုဒ္ဓဟူးဂြိုဟ်", element: "Earth", zodiac: "ကန်ရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "No",
+                conceptUpright: "တစ်ကိုယ်တည်း ဆိတ်ငြိမ်စွာ စဉ်းစားဆင်ခြင်ခြင်း၊ အတွင်းစိတ်ပညာကို ရှာဖွေခြင်းနှင့် အမှန်တရားကို အေးချမ်းစွာ သုံးသပ်ခြင်း။",
+                conceptReversed: "အထီးကျန်ဆန်လွန်းခြင်း၊ လူ့အသိုင်းအဝိုင်းမှ ရှောင်ဖယ်နေခြင်းနှင့် သူတစ်ပါး၏ အကူအညီကို ငြင်းပယ်နေမိခြင်း။"
+            },
+            {
+                name: "Wheel of Fortune", mmName: "ကံကြမ္မာဘီး", suit: "Major", numeral: "X",
+                planet: "ကြာသပတေးဂြိုဟ်", element: "Fire", zodiac: "ဓနုရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ဘဝအလှည့်အပြောင်းကောင်းများ၊ ကံကောင်းခြင်း၊ ကံကြမ္မာ၏ တွန်းအားနှင့် မလွဲမသွေ ရောက်လာမည့် အပြောင်းအလဲများကို လက်ခံခြင်း။",
+                conceptReversed: "အတားအဆီးနှင့် နောက်ကျမှုများ၊ အပြောင်းအလဲကို ခုခံနေမိခြင်းနှင့် အချိန်အခါ မသင့်သေးခြင်း။"
+            },
+            {
+                name: "Justice", mmName: "တရားမျှတမှု", suit: "Major", numeral: "XI",
+                planet: "သောကြာဂြိုဟ်", element: "Air", zodiac: "တူရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "တရားမျှတခြင်း၊ အမှန်တရား ပေါ်ပေါက်ခြင်း၊ တာဝန်ယူမှုနှင့် မိမိလုပ်ဆောင်မှုအတိုင်း မျှတသော အကျိုးရလဒ်ကို ရရှိခြင်း။",
+                conceptReversed: "မမျှတမှု၊ မရိုးသားမှု၊ တာဝန်ရှောင်လွှဲခြင်းနှင့် ဘက်လိုက်ဆုံးဖြတ်ခံရခြင်း။"
+            },
+            {
+                name: "The Hanged Man", mmName: "ဇောက်ထိုးချိတ်ထားသူ", suit: "Major", numeral: "XII",
+                planet: "နက်ပကျွန်းဂြိုဟ်", element: "Water", zodiac: "မိန်ရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "No",
+                conceptUpright: "ခေတ္တရပ်နား စဉ်းစားခြင်း၊ ရှုထောင့်အသစ်မှ မြင်တတ်ခြင်းနှင့် ထိန်းချုပ်လိုစိတ်ကို လျှော့ချ၍ အခြေအနေကို လက်ခံခြင်း။",
+                conceptReversed: "အချိန်ဆွဲနေခြင်း၊ မလိုအပ်ဘဲ နောက်ကျနေခြင်းနှင့် လွှတ်ချသင့်သည်ကို မလွှတ်ချနိုင်ခြင်း။"
+            },
+            {
+                name: "Death", mmName: "အဆုံးသတ်နှင့် ပြောင်းလဲမှု", suit: "Major", numeral: "XIII",
+                planet: "ပလူတိုဂြိုဟ်", element: "Water", zodiac: "ဗြိစ္ဆာရာသီ",
+                yesNoUpright: "No", yesNoReversed: "No",
+                conceptUpright: "ကြီးမားသော အသွင်ကူးပြောင်းမှု၊ အဟောင်းများ အဆုံးသတ်သွားပြီး အသစ်တဖန် ပြန်လည်စတင်ရန် လမ်းပွင့်လာခြင်း။",
+                conceptReversed: "အတိတ်ကို ဖက်တွယ်ထားခြင်း၊ အပြောင်းအလဲကို ကြောက်ရွံ့နေခြင်းနှင့် ရှေ့မတိုးဘဲ ရပ်တန့်နေခြင်း။"
+            },
+            {
+                name: "Temperance", mmName: "မျှတညီညွတ်မှု", suit: "Major", numeral: "XIV",
+                planet: "ကြာသပတေးဂြိုဟ်", element: "Fire", zodiac: "ဓနုရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "စိတ်ရှည်သည်းခံခြင်း၊ အရာရာကို မျှတစွာ ချိန်ညှိနိုင်ခြင်း၊ စိတ်ပိုင်းဆိုင်ရာ ကုစားမှုနှင့် ငြိမ်းချမ်းစွာ တိုးတက်ခြင်း။",
+                conceptReversed: "မမျှတခြင်း၊ အလွန်အကျွံ ဖြစ်ခြင်း၊ စိတ်အလျင်လိုခြင်းနှင့် သဟဇာတ ပျက်ပြားနေခြင်း။"
+            },
+            {
+                name: "The Devil", mmName: "မာရ်နတ် (တွယ်တာမှု)", suit: "Major", numeral: "XV",
+                planet: "စနေဂြိုဟ်", element: "Earth", zodiac: "မကာရရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Yes",
+                conceptUpright: "မကောင်းသော အစွဲအလမ်းနှင့် တွယ်တာမှုများ၊ စိတ်ကို ချုပ်နှောင်ထားသည့် အကျင့်ဟောင်းများနှင့် လောဘမောဟများ။",
+                conceptReversed: "အချုပ်အနှောင်မှ လွတ်မြောက်ခြင်း၊ မကောင်းသော အကျင့်ဆိုးများကို ဖြတ်တောက်နိုင်ခြင်းနှင့် လွတ်လပ်မှုကို ပြန်လည်ရရှိခြင်း။"
+            },
+            {
+                name: "The Tower", mmName: "ပြိုလဲသော မျှော်စင်", suit: "Major", numeral: "XVI",
+                planet: "အင်္ဂါဂြိုဟ်", element: "Fire", zodiac: "မိဿရာသီ",
+                yesNoUpright: "No", yesNoReversed: "No",
+                conceptUpright: "ရုတ်တရက် ပြောင်းလဲမှုကြီး၊ မခိုင်မာသော အခြေခံများ ပြိုလဲခြင်းနှင့် အမှန်တရားကို ပြင်းထန်စွာ သိမြင်လိုက်ရခြင်း။",
+                conceptReversed: "ဘေးအန္တရာယ်မှ ရှောင်လွှဲနိုင်ခြင်း၊ ပြောင်းလဲမှုကို ကြောက်ရွံ့နေခြင်းနှင့် အတွင်းစိတ် မငြိမ်မသက်ဖြစ်နေခြင်း။"
+            },
+            {
+                name: "The Star", mmName: "ကြယ်တာရာ", suit: "Major", numeral: "XVII",
+                planet: "ယူရေးနပ်စ်ဂြိုဟ်", element: "Air", zodiac: "ကုံရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "မျှော်လင့်ချက်၊ စိတ်သစ်လူသစ် ပြန်လည်မွေးဖွားခြင်း၊ ငြိမ်းချမ်းမှု၊ ကုစားမှုနှင့် အနာဂတ်အပေါ် ယုံကြည်မှု အပြည့်ရှိခြင်း။",
+                conceptReversed: "စိတ်ဓာတ်ကျခြင်း၊ မျှော်လင့်ချက် အားနည်းနေခြင်းနှင့် စိတ်ဓာတ်ခွန်အား ပျောက်ဆုံးနေခြင်း။"
+            },
+            {
+                name: "The Moon", mmName: "လမင်း", suit: "Major", numeral: "XVIII",
+                planet: "နက်ပကျွန်းဂြိုဟ်", element: "Water", zodiac: "မိန်ရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "No",
+                conceptUpright: "မရှင်းလင်းသော အခြေအနေများ၊ ထင်ယောင်ထင်မှားဖြစ်မှု၊ အိပ်မက်များနှင့် မသိစိတ်ထဲက စိုးရိမ်ကြောက်ရွံ့မှုများ။",
+                conceptReversed: "အမှန်တရား ပေါ်လာခြင်း၊ စိုးရိမ်မှုများ လျော့ပါးသွားခြင်းနှင့် လှည့်စားမှုများကို သိမြင်လာခြင်း။"
+            },
+            {
+                name: "The Sun", mmName: "နေမင်း", suit: "Major", numeral: "XIX",
+                planet: "နေ (တနင်္ဂနွေ)", element: "Fire", zodiac: "သိဟ်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Yes",
+                conceptUpright: "ပျော်ရွှင်မှု၊ ကြီးမားသော အောင်မြင်မှု၊ ကျန်းမာရွှင်လန်းခြင်း၊ ရှင်းလင်းပြတ်သားမှုနှင့် အကောင်းမြင်စိတ် အပြည့်ရှိခြင်း။",
+                conceptReversed: "အောင်မြင်မှု ခေတ္တနှောင့်နှေးခြင်း၊ ပျော်ရွှင်မှု အနည်းငယ် မှေးမှိန်နေခြင်းနှင့် အကောင်းမြင်စိတ်ကို ပြန်လည်တည်ဆောက်ရန် လိုအပ်ခြင်း။"
+            },
+            {
+                name: "Judgement", mmName: "တရားစီရင်ခြင်း (နိုးထမှု)", suit: "Major", numeral: "XX",
+                planet: "ပလူတိုဂြိုဟ်", element: "Fire", zodiac: "ဗြိစ္ဆာရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ဘဝ၏ နိုးထမှုအသစ်၊ အတိတ်ကို ခွင့်လွှတ်၍ ပိုမိုကောင်းမွန်သော အဆင့်သစ်တစ်ခုသို့ ကူးပြောင်းတက်လှမ်းခြင်း။",
+                conceptReversed: "မိမိကိုယ်ကို အပြစ်တင်လွန်းခြင်း၊ နောင်တများနှင့် အခွင့်အလမ်းကောင်းကို လျစ်လျူရှုမိခြင်း။"
+            },
+            {
+                name: "The World", mmName: "ကမ္ဘာလောက", suit: "Major", numeral: "XXI",
+                planet: "စနေဂြိုဟ်", element: "Earth", zodiac: "မကာရရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "ပြီးပြည့်စုံမှု၊ ခရီးစဉ်တစ်ခု အောင်မြင်စွာ ပြီးဆုံးခြင်း၊ ကျေနပ်ပျော်ရွှင်မှုနှင့် ဘဝကဏ္ဍသစ်အတွက် အဆင်သင့်ဖြစ်ခြင်း။",
+                conceptReversed: "မပြီးပြတ်သေးသော ကိစ္စများ၊ ပန်းတိုင်ရောက်ခါနီး နှောင့်နှေးနေခြင်းနှင့် ပြီးပြည့်စုံမှုကို ဆက်လက်ရှာဖွေနေရခြင်း။"
+            },
+
+            // --- 14 WANDS (မီးဓာတ်) ---
+            {
+                name: "Ace of Wands", mmName: "တုတ်ချောင်း တစ်", suit: "Wands", numeral: "I",
+                planet: "နေ (မီးဓာတ်အရင်းအမြစ်)", element: "Fire", zodiac: "မိဿ / သိဟ် / ဓနု",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "စိတ်ကူးသစ်များ၊ တီထွင်ဖန်တီးမှု စွမ်းအင်အသစ်၊ စိတ်အားထက်သန်မှုနှင့် အစပြုရန် အလွန်ကောင်းမွန်သော အခွင့်အလမ်း။",
+                conceptReversed: "စတင်ရန် နှောင့်နှေးခြင်း၊ စိတ်အားလျော့နည်းခြင်းနှင့် စိတ်ကူးများ အကောင်အထည် မပေါ်သေးခြင်း။"
+            },
+            {
+                name: "Two of Wands", mmName: "တုတ်ချောင်း နှစ်", suit: "Wands", numeral: "II",
+                planet: "အင်္ဂါဂြိုဟ်", element: "Fire", zodiac: "မိဿရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "အနာဂတ်အတွက် အစီအစဉ်ချခြင်း၊ ရည်မှန်းချက်ကြီးမားခြင်းနှင့် ပိုမိုကျယ်ပြန့်သော အခွင့်အလမ်းများကို မျှော်ကြည့်ခြင်း။",
+                conceptReversed: "အသစ်အဆန်းကို ကြောက်ရွံ့ခြင်း၊ တွေဝေခြင်းနှင့် အစီအစဉ် မခိုင်မာခြင်း။"
+            },
+            {
+                name: "Three of Wands", mmName: "တုတ်ချောင်း သုံး", suit: "Wands", numeral: "III",
+                planet: "နေ (တနင်္ဂနွေ)", element: "Fire", zodiac: "မိဿရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "လုပ်ငန်းတိုးချဲ့ခြင်း၊ အမြော်အမြင်ရှိမှု၊ ကြိုးပမ်းမှုများ စတင်အသီးအပွင့် ဝေဆာလာခြင်းနှင့် ခရီးသွားအခွင့်အလမ်း။",
+                conceptReversed: "အတားအဆီးများ၊ မျှော်လင့်ထားသလောက် မမြန်ခြင်းနှင့် စီမံကိန်း နှောင့်နှေးခြင်း။"
+            },
+            {
+                name: "Four of Wands", mmName: "တုတ်ချောင်း လေး", suit: "Wands", numeral: "IV",
+                planet: "သောကြာဂြိုဟ်", element: "Fire", zodiac: "မိဿရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "အောင်ပွဲခံခြင်း၊ ပျော်ရွှင်ဖွယ် မိသားစု/အသိုင်းအဝိုင်း၊ တည်ငြိမ်အေးချမ်းမှုနှင့် မင်္ဂလာရှိသော မှတ်တိုင်သစ်။",
+                conceptReversed: "အိမ်တွင်း/အသိုင်းအဝိုင်းတွင် အနည်းငယ် တင်းမာမှုရှိခြင်းနှင့် ပျော်ပွဲရွှင်ပွဲ နှောင့်နှေးခြင်း။"
+            },
+            {
+                name: "Five of Wands", mmName: "တုတ်ချောင်း ငါး", suit: "Wands", numeral: "V",
+                planet: "စနေဂြိုဟ်", element: "Fire", zodiac: "သိဟ်ရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Maybe",
+                conceptUpright: "ယှဉ်ပြိုင်မှုများ၊ သဘောထားကွဲလွဲခြင်း၊ အတ္တချင်း တိုက်ခိုက်မှုနှင့် အာရုံပျံ့လွင့်နေခြင်း။",
+                conceptReversed: "ပဋိပက္ခကို ရှောင်ရှားနိုင်ခြင်း၊ ညှိနှိုင်းပြေလည်မှု ရလာခြင်းနှင့် အတွင်းစိတ် တင်းမာမှုများ။"
+            },
+            {
+                name: "Six of Wands", mmName: "တုတ်ချောင်း ခြောက်", suit: "Wands", numeral: "VI",
+                planet: "ကြာသပတေးဂြိုဟ်", element: "Fire", zodiac: "သိဟ်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "လူအများ၏ အသိအမှတ်ပြုမှု၊ အောင်မြင်မှု၊ ကိုယ့်ကိုယ်ကို ယုံကြည်မှုနှင့် ဂုဏ်ယူဖွယ် ရလဒ်ကောင်း။",
+                conceptReversed: "အသိအမှတ်ပြုမှု နှောင့်နှေးခြင်း၊ မိမိကိုယ်ကို သံသယဝင်ခြင်းနှင့် မျှော်လင့်ချက် ပျက်ပြားခြင်း။"
+            },
+            {
+                name: "Seven of Wands", mmName: "တုတ်ချောင်း ခုနစ်", suit: "Wands", numeral: "VII",
+                planet: "အင်္ဂါဂြိုဟ်", element: "Fire", zodiac: "သိဟ်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ဇွဲရှိရှိ ရပ်တည်ခြင်း၊ မိမိယုံကြည်ချက်ကို ကာကွယ်ခြင်းနှင့် ဖိအားများကြားမှ သတ္တိရှိရှိ ရင်ဆိုင်ခြင်း။",
+                conceptReversed: "ပင်ပန်းနွမ်းနယ်ခြင်း၊ ဖိအားမခံနိုင်တော့ခြင်းနှင့် နောက်ဆုတ်လိုစိတ် ဖြစ်ပေါ်ခြင်း။"
+            },
+            {
+                name: "Eight of Wands", mmName: "တုတ်ချောင်း ရှစ်", suit: "Wands", numeral: "VIII",
+                planet: "ဗုဒ္ဓဟူးဂြိုဟ်", element: "Fire", zodiac: "ဓနုရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "လျင်မြန်သော တိုးတက်မှု၊ သတင်းကောင်းများ ရောက်လာခြင်း၊ အပြောင်းအလဲ မြန်ဆန်ခြင်းနှင့် ခရီးသွားခြင်း။",
+                conceptReversed: "နှောင့်နှေးမှုများ၊ ဆက်သွယ်ရေး လွဲချော်ခြင်းနှင့် အလျင်လိုမှုကြောင့် အမှားဖြစ်တတ်ခြင်း။"
+            },
+            {
+                name: "Nine of Wands", mmName: "တုတ်ချောင်း ကိုး", suit: "Wands", numeral: "IX",
+                planet: "လ (တနင်္လာ)", element: "Fire", zodiac: "ဓနုရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "No",
+                conceptUpright: "ခံနိုင်ရည်ရှိမှု၊ အဆုံးသတ်နီးချိန်ထိ ကြံ့ကြံ့ခံနိုင်စွမ်းနှင့် သတိထား၍ ရှေ့ဆက်ရန် လိုအပ်ခြင်း။",
+                conceptReversed: "အလွန်အမင်း ပင်ပန်းနွမ်းနယ်နေခြင်း၊ စိတ်မချနိုင်ဖြစ်ခြင်းနှင့် ဆက်လက်ကြိုးစားရန် ခက်ခဲနေခြင်း။"
+            },
+            {
+                name: "Ten of Wands", mmName: "တုတ်ချောင်း ဆယ်", suit: "Wands", numeral: "X",
+                planet: "စနေဂြိုဟ်", element: "Fire", zodiac: "ဓနုရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Yes",
+                conceptUpright: "ဝန်ထုပ်ဝန်ပိုးများ ပိနေခြင်း၊ တာဝန်များ အလွန်အကျွံ ယူထားမိခြင်းနှင့် ပင်ပန်းနွမ်းနယ်နေခြင်း။",
+                conceptReversed: "ဝန်ထုပ်ဝန်ပိုးများကို လျှော့ချနိုင်ခြင်း၊ သူတစ်ပါးကို မျှဝေပေးခြင်းနှင့် စိတ်သက်သာရာရခြင်း။"
+            },
+            {
+                name: "Page of Wands", mmName: "တုတ်ချောင်း လုလင်", suit: "Wands", numeral: "Page",
+                planet: "မီးဓာတ်၏ မြေဓာတ်", element: "Fire", zodiac: "မိဿ / သိဟ် / ဓနု",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "စူးစမ်းလိုစိတ်၊ စိတ်အားထက်သန်မှု၊ သတင်းကောင်းအသစ်နှင့် ဖန်တီးမှုဆိုင်ရာ စတင်ခြင်း။",
+                conceptReversed: "စိတ်မရှည်ခြင်း၊ အာရုံမစိုက်နိုင်ခြင်းနှင့် အလျင်စလို ဆုံးဖြတ်မိတတ်ခြင်း။"
+            },
+            {
+                name: "Knight of Wands", mmName: "တုတ်ချောင်း သူရဲကောင်း", suit: "Wands", numeral: "Knight",
+                planet: "မီးဓာတ်၏ လေဓာတ်", element: "Fire", zodiac: "ဓနုရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "စွန့်စားလိုစိတ်၊ တက်ကြွထက်သန်မှု၊ ဆွဲဆောင်မှုရှိခြင်းနှင့် ရဲရင့်စွာ လုပ်ဆောင်ခြင်း။",
+                conceptReversed: "စိတ်လိုက်မာန်ပါ ဖြစ်ခြင်း၊ မဆင်မခြင် လုပ်ဆောင်ခြင်းနှင့် စိတ်အားလျင်မြန်စွာ ကုန်ဆုံးခြင်း။"
+            },
+            {
+                name: "Queen of Wands", mmName: "တုတ်ချောင်း မိဖုရား", suit: "Wands", numeral: "Queen",
+                planet: "မီးဓာတ်၏ ရေဓာတ်", element: "Fire", zodiac: "မိဿရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "ဆွဲဆောင်မှုရှိပြီး ယုံကြည်မှုအပြည့်ရှိခြင်း၊ နွေးထွေးဖော်ရွေမှုနှင့် လွတ်လပ်စွာ ဦးဆောင်နိုင်စွမ်း။",
+                conceptReversed: "မနာလိုဝန်တိုစိတ်၊ တောင်းဆိုမှုများခြင်းနှင့် အတွင်းစိတ် မလုံခြုံမှု။"
+            },
+            {
+                name: "King of Wands", mmName: "တုတ်ချောင်း ဘုရင်", suit: "Wands", numeral: "King",
+                planet: "မီးဓာတ်၏ မီးဓာတ်", element: "Fire", zodiac: "သိဟ်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "အမြော်အမြင်ရှိသော ခေါင်းဆောင်မှု၊ ရဲရင့်ခြင်း၊ စီးပွားရေး/ဖန်တီးမှုဆိုင်ရာ ကျွမ်းကျင်မှုနှင့် လေးစားဖွယ် ဩဇာ။",
+                conceptReversed: "အနိုင်ယူလိုစိတ်ကြီးခြင်း၊ ဒေါသထွက်လွယ်ခြင်းနှင့် သည်းခံနိုင်စွမ်း နည်းပါးခြင်း။"
+            },
+
+            // --- 14 CUPS (ရေဓာတ်) ---
+            {
+                name: "Ace of Cups", mmName: "ခွက် တစ်", suit: "Cups", numeral: "I",
+                planet: "လ (ရေဓာတ်အရင်းအမြစ်)", element: "Water", zodiac: "ကရကဋ် / ဗြိစ္ဆာ / မိန်",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ချစ်ခြင်းမေတ္တာအသစ်၊ စိတ်ပိုင်းဆိုင်ရာ ပြန်လည်လန်းဆန်းခြင်း၊ ကရုဏာတရားနှင့် နှလုံးသားပွင့်လန်းခြင်း။",
+                conceptReversed: "ခံစားချက်များ ပိတ်ဆို့နေခြင်း၊ နှလုံးသားကို ကာကွယ်ထားခြင်းနှင့် စိတ်ထဲ လစ်ဟာနေခြင်း။"
+            },
+            {
+                name: "Two of Cups", mmName: "ခွက် နှစ်", suit: "Cups", numeral: "II",
+                planet: "သောကြာဂြိုဟ်", element: "Water", zodiac: "ကရကဋ်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "အပြန်အလှန် ချစ်ခင်နားလည်မှု၊ စိတ်တူကိုယ်တူ တွဲဖက်မှု၊ ယုံကြည်မှုနှင့် သဟဇာတဖြစ်သော ဆက်ဆံရေး။",
+                conceptReversed: "နားလည်မှု လွဲချော်ခြင်း၊ ဆက်ဆံရေး မမျှတခြင်းနှင့် စိတ်ပိုင်းဆိုင်ရာ ဝေးကွာနေခြင်း။"
+            },
+            {
+                name: "Three of Cups", mmName: "ခွက် သုံး", suit: "Cups", numeral: "III",
+                planet: "ဗုဒ္ဓဟူးဂြိုဟ်", element: "Water", zodiac: "ကရကဋ်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "မိတ်ဆွေကောင်းများနှင့် ပျော်ရွှင်စွာ ဆုံတွေ့ခြင်း၊ အောင်ပွဲခံခြင်းနှင့် မျှဝေပျော်ရွှင်ရသော အချိန်ကောင်း။",
+                conceptReversed: "အလွန်အကျွံ ပျော်ပါးမိခြင်း၊ အတင်းအဖျင်းစကားများနှင့် လူမှုရေးတွင် ဘေးဖယ်ခံရသလို ခံစားရခြင်း။"
+            },
+            {
+                name: "Four of Cups", mmName: "ခွက် လေး", suit: "Cups", numeral: "IV",
+                planet: "လ (တနင်္လာ)", element: "Water", zodiac: "ကရကဋ်ရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Yes",
+                conceptUpright: "စိတ်ပျက်ငြီးငွေ့ခြင်း၊ တစ်ကိုယ်တည်း တွေးတောနေခြင်းနှင့် အနီးနားရှိ အခွင့်အလမ်းကောင်းကို မမြင်မိခြင်း။",
+                conceptReversed: "အခွင့်အလမ်းသစ်ကို ပြန်လည်သတိထားမိခြင်း၊ စိတ်အားတက်ကြွလာခြင်းနှင့် လက်ခံကြိုဆိုနိုင်ခြင်း။"
+            },
+            {
+                name: "Five of Cups", mmName: "ခွက် ငါး", suit: "Cups", numeral: "V",
+                planet: "အင်္ဂါဂြိုဟ်", element: "Water", zodiac: "ဗြိစ္ဆာရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Yes",
+                conceptUpright: "ဝမ်းနည်းနောင်တရခြင်း၊ ဆုံးရှုံးမှုအပေါ်သာ အာရုံစိုက်နေမိခြင်းနှင့် ကျန်ရှိနေသော အကောင်းများကို မမြင်သေးခြင်း။",
+                conceptReversed: "အခြေအနေကို လက်ခံနိုင်ခြင်း၊ ခွင့်လွှတ်ခြင်းနှင့် စိတ်ဒဏ်ရာမှ ပြန်လည်ကုစားလာနိုင်ခြင်း။"
+            },
+            {
+                name: "Six of Cups", mmName: "ခွက် ခြောက်", suit: "Cups", numeral: "VI",
+                planet: "နေ (တနင်္ဂနွေ)", element: "Water", zodiac: "ဗြိစ္ဆာရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "ချိုမြိန်သော အတိတ်အမှတ်တရများ၊ ကြင်နာမှု၊ ပြန်လည်ဆုံဆည်းခြင်းနှင့် ရိုးသားဖြူစင်သော မေတ္တာ။",
+                conceptReversed: "အတိတ်ထဲမှာပဲ ပိတ်မိနေခြင်း၊ အတိတ်ကို လွှတ်ချ၍ ပစ္စုပ္ပန်ကို ရင်ဆိုင်ရန် လိုအပ်ခြင်း။"
+            },
+            {
+                name: "Seven of Cups", mmName: "ခွက် ခုနစ်", suit: "Cups", numeral: "VII",
+                planet: "သောကြာဂြိုဟ်", element: "Water", zodiac: "ဗြိစ္ဆာရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "Yes",
+                conceptUpright: "ရွေးချယ်စရာများလွန်းခြင်း၊ စိတ်ကူးယဉ်ဆန်ခြင်းနှင့် လက်တွေ့ကျကျ ရှင်းလင်းစွာ ဆုံးဖြတ်ရန် လိုအပ်ခြင်း။",
+                conceptReversed: "အမှန်ကို ရှင်းလင်းစွာ မြင်လာခြင်း၊ လက်တွေ့ကျသော ရွေးချယ်မှုနှင့် ပြတ်သားလာခြင်း။"
+            },
+            {
+                name: "Eight of Cups", mmName: "ခွက် ရှစ်", suit: "Cups", numeral: "VIII",
+                planet: "စနေဂြိုဟ်", element: "Water", zodiac: "မိန်ရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Maybe",
+                conceptUpright: "မိမိအတွက် မလုံလောက်တော့သော အခြေအနေမှ ထွက်ခွာခြင်းနှင့် ပိုမိုနက်နဲသော အဓိပ္ပာယ်ကို ရှာဖွေခြင်း။",
+                conceptReversed: "ထွက်ခွာရန် ကြောက်ရွံ့နေခြင်း၊ ဦးတည်ချက်မဲ့နေခြင်းနှင့် အဟောင်းသို့ ပြန်လှည့်ချင်နေခြင်း။"
+            },
+            {
+                name: "Nine of Cups", mmName: "ခွက် ကိုး", suit: "Cups", numeral: "IX",
+                planet: "ကြာသပတေးဂြိုဟ်", element: "Water", zodiac: "မိန်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ဆန္ဒပြည့်ဝခြင်း (Wish Card)၊ စိတ်ချမ်းသာ ကျေနပ်မှု၊ ကျေးဇူးတင်စိတ်နှင့် ပျော်ရွှင်ဖွယ် ရလဒ်ကောင်း။",
+                conceptReversed: "အပြင်ပန်း ကျေနပ်မှုသာ ဖြစ်ခြင်း၊ လောဘကြီးခြင်းနှင့် မျှော်လင့်ထားသလောက် စိတ်မချမ်းသာခြင်း။"
+            },
+            {
+                name: "Ten of Cups", mmName: "ခွက် ဆယ်", suit: "Cups", numeral: "X",
+                planet: "အင်္ဂါဂြိုဟ်", element: "Water", zodiac: "မိန်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ရေရှည်တည်မြဲသော ပျော်ရွှင်မှု၊ မိသားစု သဟဇာတဖြစ်မှု၊ နက်ရှိုင်းသော စိတ်ငြိမ်းချမ်းမှုနှင့် ပြည့်စုံသော အချစ်။",
+                conceptReversed: "မိသားစုတွင်း တင်းမာမှု၊ သဘောထား မတိုက်ဆိုင်ခြင်းနှင့် စိတ်ကူးယဉ်ထားသလို မဖြစ်ခြင်း။"
+            },
+            {
+                name: "Page of Cups", mmName: "ခွက် လုလင်", suit: "Cups", numeral: "Page",
+                planet: "ရေဓာတ်၏ မြေဓာတ်", element: "Water", zodiac: "ကရကဋ် / ဗြိစ္ဆာ / မိန်",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "ချိုသာသော သတင်းစကား၊ အာရုံခံစားနိုင်စွမ်း ထက်မြက်ခြင်း၊ နူးညံ့သိမ်မွေ့မှုနှင့် အချစ်ဆိုင်ရာ ကမ်းလှမ်းမှု။",
+                conceptReversed: "စိတ်ခံစားချက် မရင့်ကျက်ခြင်း၊ စိတ်ကောက်လွယ်ခြင်းနှင့် လက်တွေ့ဘဝမှ ရှောင်ပြေးလိုခြင်း။"
+            },
+            {
+                name: "Knight of Cups", mmName: "ခွက် သူရဲကောင်း", suit: "Cups", numeral: "Knight",
+                planet: "ရေဓာတ်၏ လေဓာတ်", element: "Water", zodiac: "မိန်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ရိုမန်တစ်ဆန်သော ချဉ်းကပ်မှု၊ နှလုံးသားနောက်လိုက်ခြင်း၊ အနုပညာဆန်မှုနှင့် ချိုသာသော ဖိတ်ခေါ်မှု။",
+                conceptReversed: "စိတ်အပြောင်းအလဲ မြန်ခြင်း၊ လက်တွေ့မကျသော စိတ်ကူးများနှင့် မတည်ငြိမ်သော ချစ်ခြင်းမေတ္တာ။"
+            },
+            {
+                name: "Queen of Cups", mmName: "ခွက် မိဖုရား", suit: "Cups", numeral: "Queen",
+                planet: "ရေဓာတ်၏ ရေဓာတ်", element: "Water", zodiac: "ကရကဋ်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "ကိုယ်ချင်းစာတရား ကြီးမားခြင်း၊ နက်ရှိုင်းသော အာရုံခံစားနိုင်စွမ်း၊ နွေးထွေးကြင်နာမှုနှင့် စိတ်ပိုင်းဆိုင်ရာ တည်ငြိမ်မှု။",
+                conceptReversed: "သူတစ်ပါးအပေါ် စိတ်ခံစားချက် အလွန်အကျွံ မှီခိုခြင်းနှင့် စိတ်ထဲ မလုံခြုံသလို ခံစားရခြင်း။"
+            },
+            {
+                name: "King of Cups", mmName: "ခွက် ဘုရင်", suit: "Cups", numeral: "King",
+                planet: "ရေဓာတ်၏ မီးဓာတ်", element: "Water", zodiac: "ဗြိစ္ဆာရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "စိတ်ခံစားချက်ကို ကောင်းစွာ ထိန်းချုပ်နိုင်စွမ်း၊ သံတမန်ဆန်မှု၊ အကြံဉာဏ်ကောင်း ပေးနိုင်ခြင်းနှင့် တည်ငြိမ်သော ကရုဏာ။",
+                conceptReversed: "ခံစားချက်ကို မျိုသိပ်ထားခြင်း၊ စိတ်မမှန်ခြင်းနှင့် အေးစက်စွာ ဆက်ဆံတတ်ခြင်း။"
+            },
+
+            // --- 14 SWORDS (လေဓာတ်) ---
+            {
+                name: "Ace of Swords", mmName: "ဓား တစ်", suit: "Swords", numeral: "I",
+                planet: "ဗုဒ္ဓဟူး (လေဓာတ်အရင်းအမြစ်)", element: "Air", zodiac: "မေထုန် / တူ / ကုံ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ရှင်းလင်းပြတ်သားသော အမှန်တရား၊ အတွေးအခေါ် ထိုးဖောက်မြင်နိုင်စွမ်း၊ အောင်ပွဲနှင့် မှန်ကန်သော ဆုံးဖြတ်ချက်။",
+                conceptReversed: "အတွေးများ ရှုပ်ထွေးခြင်း၊ ဆုံးဖြတ်ချက် မှားယွင်းနိုင်ခြင်းနှင့် ကြမ်းတမ်းသော စကားလုံးများ။"
+            },
+            {
+                name: "Two of Swords", mmName: "ဓား နှစ်", suit: "Swords", numeral: "II",
+                planet: "လ (တနင်္လာ)", element: "Air", zodiac: "တူရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "Maybe",
+                conceptUpright: "ခက်ခဲသော ရွေးချယ်မှု၊ ရှေ့မတိုးသာ နောက်မဆုတ်သာ ဖြစ်နေခြင်းနှင့် အမှန်တရားကို ရင်ဆိုင်ရန် ရှောင်လွှဲနေခြင်း။",
+                conceptReversed: "သတင်းအချက်အလက် များလွန်းခြင်း၊ မဖြစ်မနေ ဆုံးဖြတ်ရတော့မည်ဖြစ်ခြင်းနှင့် မျက်နှာဖုံး ကွာကျခြင်း။"
+            },
+            {
+                name: "Three of Swords", mmName: "ဓား သုံး", suit: "Swords", numeral: "III",
+                planet: "စနေဂြိုဟ်", element: "Air", zodiac: "တူရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Yes",
+                conceptUpright: "နှလုံးသား နာကျင်ကြေကွဲခြင်း၊ ဝမ်းနည်းမှု၊ နာကျင်ရသော အမှန်တရားနှင့် စိတ်ထိခိုက်မှု။",
+                conceptReversed: "စိတ်ဒဏ်ရာများ စတင်ကုစားလာနိုင်ခြင်း၊ ခွင့်လွှတ်ခြင်းနှင့် နာကျင်မှုကို လွှတ်ချနိုင်ခြင်း။"
+            },
+            {
+                name: "Four of Swords", mmName: "ဓား လေး", suit: "Swords", numeral: "IV",
+                planet: "ကြာသပတေးဂြိုဟ်", element: "Air", zodiac: "တူရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "Yes",
+                conceptUpright: "အနားယူခြင်း၊ စိတ်ပိုင်းဆိုင်ရာ ပြန်လည်အားဖြည့်ခြင်း၊ တိတ်ဆိတ်ငြိမ်သက်မှုနှင့် ကျန်းမာရေး ပြန်လည်ကောင်းမွန်ခြင်း။",
+                conceptReversed: "ဂနာမငြိမ် ဖြစ်ခြင်း၊ ပင်ပန်းနွမ်းနယ်လွန်းခြင်းနှင့် ပြန်လည်လှုပ်ရှားရန် အချိန်ကျခြင်း။"
+            },
+            {
+                name: "Five of Swords", mmName: "ဓား ငါး", suit: "Swords", numeral: "V",
+                planet: "သောကြာဂြိုဟ်", element: "Air", zodiac: "ကုံရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Maybe",
+                conceptUpright: "အနှစ်မပါသော အောင်ပွဲ၊ အငြင်းပွားမှု၊ အတ္တတိုက်ပွဲနှင့် မလိုအပ်သော တိုက်ခိုက်မှုများကို ရှောင်သင့်ခြင်း။",
+                conceptReversed: "ပြေလည်မှု ရှာဖွေခြင်း၊ ပြဿနာမှ ရှောင်ထွက်ခြင်းနှင့် စိတ်ထဲ နောင်တကျန်နေခြင်း။"
+            },
+            {
+                name: "Six of Swords", mmName: "ဓား ခြောက်", suit: "Swords", numeral: "VI",
+                planet: "ဗုဒ္ဓဟူးဂြိုဟ်", element: "Air", zodiac: "ကုံရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ပိုမိုအေးချမ်းသော အခြေအနေသို့ ကူးပြောင်းခြင်း၊ အခက်အခဲများကို ကျောခိုင်းထားခဲ့ခြင်းနှင့် စိတ်သက်သာရာရခြင်း။",
+                conceptReversed: "အတိတ်ဝန်ထုပ်များကို မထားခဲ့နိုင်သေးခြင်းနှင့် အပြောင်းအလဲကို ခုခံနေမိခြင်း။"
+            },
+            {
+                name: "Seven of Swords", mmName: "ဓား ခုနစ်", suit: "Swords", numeral: "VII",
+                planet: "လ (တနင်္လာ)", element: "Air", zodiac: "ကုံရာသီ",
+                yesNoUpright: "No", yesNoReversed: "No",
+                conceptUpright: "ဗျူဟာကျကျ လုပ်ဆောင်ခြင်း၊ လျှို့ဝှက်ခြင်း၊ လှည့်စားမှုနှင့် နောက်ကွယ်မှ လှုပ်ရှားမှုများကို သတိထားရန်။",
+                conceptReversed: "လျှို့ဝှက်ချက်များ ပေါ်လာခြင်း၊ ဝန်ခံခြင်းနှင့် ကိုယ့်ကိုယ်ကို မယုံကြည်သလို ဖြစ်နေခြင်း။"
+            },
+            {
+                name: "Eight of Swords", mmName: "ဓား ရှစ်", suit: "Swords", numeral: "VIII",
+                planet: "ကြာသပတေးဂြိုဟ်", element: "Air", zodiac: "မေထုန်ရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Yes",
+                conceptUpright: "ပိတ်မိနေသလို ခံစားရခြင်း၊ မိမိကိုယ်ကို ကန့်သတ်ထားသော အတွေးများနှင့် စိုးရိမ်ကြောက်ရွံ့မှု။",
+                conceptReversed: "အကြောက်တရားမှ လွတ်မြောက်ခြင်း၊ အမြင်သစ်ရခြင်းနှင့် ကိုယ့်စွမ်းအားကို ပြန်လည်တွေ့ရှိခြင်း။"
+            },
+            {
+                name: "Nine of Swords", mmName: "ဓား ကိုး", suit: "Swords", numeral: "IX",
+                planet: "အင်္ဂါဂြိုဟ်", element: "Air", zodiac: "မေထုန်ရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Maybe",
+                conceptUpright: "စိုးရိမ်ပူပန်မှု များလွန်းခြင်း၊ အိပ်မပျော်ခြင်း၊ အတွေးလွန်ခြင်းနှင့် စိတ်ဖိစီးမှုများ။",
+                conceptReversed: "စိတ်သက်သာရာ ရလာခြင်း၊ အကူအညီ တောင်းခံခြင်းနှင့် အကြောက်တရားကို ရင်ဆိုင်ကျော်ဖြတ်နိုင်ခြင်း။"
+            },
+            {
+                name: "Ten of Swords", mmName: "ဓား ဆယ်", suit: "Swords", numeral: "X",
+                planet: "နေ (တနင်္ဂနွေ)", element: "Air", zodiac: "မေထုန်ရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Maybe",
+                conceptUpright: "နာကျင်ဖွယ် အဆုံးသတ်၊ သစ္စာဖောက်ခံရခြင်း သို့မဟုတ် အဆိုးဆုံးအဆင့်သို့ ရောက်ရှိခြင်း—သို့သော် အာရုဏ်ဦး နီးကပ်နေပြီ။",
+                conceptReversed: "တဖြည်းဖြည်း ပြန်လည်နာလန်ထူလာခြင်း၊ အဆိုးဆုံးအချိန်ကို ကျော်ဖြတ်ပြီးစီးခြင်း။"
+            },
+            {
+                name: "Page of Swords", mmName: "ဓား လုလင်", suit: "Swords", numeral: "Page",
+                planet: "လေဓာတ်၏ မြေဓာတ်", element: "Air", zodiac: "မေထုန် / တူ / ကုံ",
+                yesNoUpright: "Maybe", yesNoReversed: "No",
+                conceptUpright: "ဉာဏ်ထက်မြက်မှု၊ စူးစမ်းလိုစိတ်၊ အမှန်တရားကို ရှာဖွေခြင်းနှင့် သတိဝီရိယရှိသော ဆက်သွယ်မှု။",
+                conceptReversed: "အတင်းအဖျင်းပြောခြင်း၊ သံသယများခြင်းနှင့် စကားလုံးများ အလျင်စလို ကြမ်းတမ်းမိခြင်း။"
+            },
+            {
+                name: "Knight of Swords", mmName: "ဓား သူရဲကောင်း", suit: "Swords", numeral: "Knight",
+                planet: "လေဓာတ်၏ လေဓာတ်", element: "Air", zodiac: "ကုံရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ပြတ်သားသော လုပ်ဆောင်ချက်၊ ထက်မြက်သော ရည်မှန်းချက်၊ လျင်မြန်သော ဉာဏ်ပညာနှင့် သတ္တိရှိစွာ ရှေ့တိုးခြင်း။",
+                conceptReversed: "အလျင်လိုလွန်းခြင်း၊ ဒေါသတကြီး တုံ့ပြန်ခြင်းနှင့် အခြားအရာများကို မမြင်ဘဲ တဇွတ်ထိုး လုပ်မိခြင်း။"
+            },
+            {
+                name: "Queen of Swords", mmName: "ဓား မိဖုရား", suit: "Swords", numeral: "Queen",
+                planet: "လေဓာတ်၏ ရေဓာတ်", element: "Air", zodiac: "တူရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ပြတ်သားသော စည်းမျဉ်းနှင့် နယ်နိမိတ်၊ လွတ်လပ်မှု၊ ရိုးသားပွင့်လင်းမှုနှင့် ဘက်မလိုက်သော ပညာဉာဏ်။",
+                conceptReversed: "အေးစက်ခက်ထန်ခြင်း၊ ဝေဖန်လွန်းခြင်းနှင့် စိတ်ခံစားချက်ကို လုံးဝပိတ်ထားခြင်း။"
+            },
+            {
+                name: "King of Swords", mmName: "ဓား ဘုရင်", suit: "Swords", numeral: "King",
+                planet: "လေဓာတ်၏ မီးဓာတ်", element: "Air", zodiac: "မေထုန်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ဉာဏ်ပညာ ကြီးမားသော ခေါင်းဆောင်မှု၊ တရားမျှတသော ဆုံးဖြတ်ချက်၊ ယုတ္တိဗေဒနှင့် စနစ်ကျသော ဗျူဟာ။",
+                conceptReversed: "တင်းကျပ်လွန်းခြင်း၊ ကိုယ်ချင်းစာစိတ် နည်းပါးခြင်းနှင့် ဉာဏ်ပညာကို လှည့်စားရန် အသုံးချခြင်း။"
+            },
+
+            // --- 14 PENTACLES (မြေဓာတ်) ---
+            {
+                name: "Ace of Pentacles", mmName: "ဒင်္ဂါး တစ်", suit: "Pentacles", numeral: "I",
+                planet: "စနေ (မြေဓာတ်အရင်းအမြစ်)", element: "Earth", zodiac: "ပြိဿ / ကန် / မကာရ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ငွေကြေးနှင့် အလုပ်အကိုင် အခွင့်အလမ်းသစ်၊ ကြွယ်ဝချမ်းသာမှု အစပျိုးခြင်းနှင့် ခိုင်မာသော တိုးတက်မှု။",
+                conceptReversed: "အခွင့်အလမ်း လွတ်သွားခြင်း၊ ငွေကြေးနှောင့်နှေးမှုနှင့် စီမံခန့်ခွဲမှု အားနည်းခြင်း။"
+            },
+            {
+                name: "Two of Pentacles", mmName: "ဒင်္ဂါး နှစ်", suit: "Pentacles", numeral: "II",
+                planet: "ကြာသပတေးဂြိုဟ်", element: "Earth", zodiac: "မကာရရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "No",
+                conceptUpright: "အခြေအနေအလိုက် လိုက်လျောညီထွေ နေနိုင်စွမ်း၊ အလုပ်များနှင့် ငွေကြေးကို မျှတစွာ ချိန်ညှိနိုင်ခြင်း။",
+                conceptReversed: "အလုပ်များ ပိနေခြင်း၊ စနစ်မကျခြင်းနှင့် ငွေကြေးဆိုင်ရာ ဖိအားများ ရှိနေခြင်း။"
+            },
+            {
+                name: "Three of Pentacles", mmName: "ဒင်္ဂါး သုံး", suit: "Pentacles", numeral: "III",
+                planet: "အင်္ဂါဂြိုဟ်", element: "Earth", zodiac: "မကာရရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ပူးပေါင်းဆောင်ရွက်မှု၊ လက်ရာမြောက် ကျွမ်းကျင်မှု၊ အရည်အချင်းကို အသိအမှတ်ပြုခံရခြင်းနှင့် တည်ငြိမ်စွာ တည်ဆောက်ခြင်း။",
+                conceptReversed: "အဖွဲ့အစည်းအတွင်း သဘောထားကွဲလွဲခြင်းနှင့် အလုပ်အရည်အသွေး လျော့နည်းနေခြင်း။"
+            },
+            {
+                name: "Four of Pentacles", mmName: "ဒင်္ဂါး လေး", suit: "Pentacles", numeral: "IV",
+                planet: "နေ (တနင်္ဂနွေ)", element: "Earth", zodiac: "မကာရရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "Yes",
+                conceptUpright: "ငွေကြေးစုဆောင်း ထိန်းသိမ်းခြင်း၊ လုံခြုံမှုကို ဦးစားပေးခြင်းနှင့် ပစ္စည်းဥစ္စာကို တင်းကျပ်စွာ ဆုပ်ကိုင်ထားခြင်း။",
+                conceptReversed: "ရက်ရောလာခြင်း၊ ဆုံးရှုံးမည်ကို ကြောက်ရွံ့စိတ် လျော့နည်းသွားခြင်း သို့မဟုတ် အသုံးအဖြုန်း များခြင်း။"
+            },
+            {
+                name: "Five of Pentacles", mmName: "ဒင်္ဂါး ငါး", suit: "Pentacles", numeral: "V",
+                planet: "ဗုဒ္ဓဟူးဂြိုဟ်", element: "Earth", zodiac: "ပြိဿရာသီ",
+                yesNoUpright: "No", yesNoReversed: "Yes",
+                conceptUpright: "ငွေကြေးကျပ်တည်းမှု၊ အခက်အခဲ၊ အထီးကျန်သလို ခံစားရခြင်းနှင့် အနီးနားရှိ အကူအညီကို သတိမထားမိခြင်း။",
+                conceptReversed: "အခက်အခဲမှ ပြန်လည်နာလန်ထူလာခြင်း၊ အကူအညီ လက်ခံနိုင်ခြင်းနှင့် အခြေအနေ ပြန်ကောင်းလာခြင်း။"
+            },
+            {
+                name: "Six of Pentacles", mmName: "ဒင်္ဂါး ခြောက်", suit: "Pentacles", numeral: "VI",
+                planet: "လ (တနင်္လာ)", element: "Earth", zodiac: "ပြိဿရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ရက်ရောစွာ မျှဝေခြင်း၊ မျှတသော အပေးအယူ၊ ကူညီထောက်ပံ့မှု ရရှိခြင်းနှင့် ပေါကြွယ်ဝမှုကို မျှဝေခံစားခြင်း။",
+                conceptReversed: "တစ်ဖက်သတ် ပေးဆပ်နေရခြင်း၊ အကြွေးတင်ခြင်းနှင့် မမျှတသော အပေးအယူများ။"
+            },
+            {
+                name: "Seven of Pentacles", mmName: "ဒင်္ဂါး ခုနစ်", suit: "Pentacles", numeral: "VII",
+                planet: "စနေဂြိုဟ်", element: "Earth", zodiac: "ပြိဿရာသီ",
+                yesNoUpright: "Maybe", yesNoReversed: "No",
+                conceptUpright: "စိတ်ရှည်သည်းခံခြင်း၊ ရေရှည်ရင်းနှီးမြှုပ်နှံမှု၊ မိမိကြိုးပမ်းမှုကို ပြန်လည်သုံးသပ်ခြင်းနှင့် အသီးအပွင့်ကို စောင့်ဆိုင်းခြင်း။",
+                conceptReversed: "စိတ်မရှည်ခြင်း၊ တိုးတက်မှု နှေးကွေးသည်ဟု ခံစားရခြင်းနှင့် ကြိုးပမ်းမှု မထိရောက်ဖြစ်ခြင်း။"
+            },
+            {
+                name: "Eight of Pentacles", mmName: "ဒင်္ဂါး ရှစ်", suit: "Pentacles", numeral: "VIII",
+                planet: "နေ (တနင်္ဂနွေ)", element: "Earth", zodiac: "ကန်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ကြိုးစားအားထုတ်မှု၊ ပညာရပ်/အတတ်ပညာကို စူးစိုက်သင်ယူခြင်းနှင့် အလုပ်တွင် ကျွမ်းကျင်ပိုင်နိုင်အောင် ဆောင်ရွက်ခြင်း။",
+                conceptReversed: "ငြီးငွေ့လာခြင်း၊ အလုပ်အပေါ် အာရုံမစိုက်နိုင်ခြင်းနှင့် အတိုလမ်း လိုက်ချင်စိတ် ဖြစ်ပေါ်ခြင်း။"
+            },
+            {
+                name: "Nine of Pentacles", mmName: "ဒင်္ဂါး ကိုး", suit: "Pentacles", numeral: "IX",
+                planet: "သောကြာဂြိုဟ်", element: "Earth", zodiac: "ကန်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "ကိုယ့်ခြေထောက်ပေါ် ကိုယ်ရပ်တည်နိုင်မှု၊ ချမ်းသာကြွယ်ဝခြင်း၊ လွတ်လပ်မှုနှင့် အေးချမ်းသာယာသော ဘဝ။",
+                conceptReversed: "ငွေကြေးစိုးရိမ်မှု၊ ဝင်ငွေထက် အသုံးစရိတ် များခြင်းနှင့် သူတစ်ပါးအပေါ် မှီခိုနေရခြင်း။"
+            },
+            {
+                name: "Ten of Pentacles", mmName: "ဒင်္ဂါး ဆယ်", suit: "Pentacles", numeral: "X",
+                planet: "ဗုဒ္ဓဟူးဂြိုဟ်", element: "Earth", zodiac: "ကန်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "မျိုးဆက်အလိုက် တည်မြဲသော ကြွယ်ဝချမ်းသာမှု၊ မိသားစု တည်ငြိမ်အေးချမ်းမှု၊ အမွေအနှစ်နှင့် ရေရှည်အောင်မြင်မှု။",
+                conceptReversed: "ငွေကြေးဆိုင်ရာ အငြင်းပွားမှု၊ မတည်ငြိမ်သော အခြေခံနှင့် မိသားစုတွင်း တင်းမာမှုများ။"
+            },
+            {
+                name: "Page of Pentacles", mmName: "ဒင်္ဂါး လုလင်", suit: "Pentacles", numeral: "Page",
+                planet: "မြေဓာတ်၏ မြေဓာတ်", element: "Earth", zodiac: "ပြိဿ / ကန် / မကာရ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "ပညာသင်ယူမှုအသစ်၊ လက်တွေ့ကျသော ရည်မှန်းချက်၊ ကြိုးစားချင်စိတ်နှင့် အလုပ်/ငွေကြေးဆိုင်ရာ သတင်းကောင်း။",
+                conceptReversed: "အချိန်ဆွဲနေခြင်း၊ အာရုံစူးစိုက်မှု အားနည်းခြင်းနှင့် လက်တွေ့အခွင့်အလမ်းကို လွတ်သွားခြင်း။"
+            },
+            {
+                name: "Knight of Pentacles", mmName: "ဒင်္ဂါး သူရဲကောင်း", suit: "Pentacles", numeral: "Knight",
+                planet: "မြေဓာတ်၏ လေဓာတ်", element: "Earth", zodiac: "ကန်ရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ယုံကြည်စိတ်ချရမှု၊ စနစ်တကျနှင့် ဇွဲရှိရှိ တိုးတက်ခြင်း၊ သစ္စာရှိမှုနှင့် တာဝန်ယူမှု အပြည့်ရှိခြင်း။",
+                conceptReversed: "အလွန်အကျွံ နှေးကွေးခြင်း၊ ခေါင်းမာခြင်းနှင့် ငြီးငွေ့ဖွယ် လုပ်ရိုးလုပ်စဉ်ထဲ ပိတ်မိနေခြင်း။"
+            },
+            {
+                name: "Queen of Pentacles", mmName: "ဒင်္ဂါး မိဖုရား", suit: "Pentacles", numeral: "Queen",
+                planet: "မြေဓာတ်၏ ရေဓာတ်", element: "Earth", zodiac: "မကာရရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "Maybe",
+                conceptUpright: "လက်တွေ့ကျသော ဉာဏ်ပညာ၊ ချမ်းသာကြွယ်ဝမှု၊ နွေးထွေးစွာ ပြုစုစောင့်ရှောက်ခြင်းနှင့် အိမ်ထောင်/လုပ်ငန်း ဟန်ချက်ညီခြင်း။",
+                conceptReversed: "အလုပ်နှင့် ကိုယ်ပိုင်ဘဝ မမျှတခြင်း၊ မိမိကိုယ်ကို ဂရုစိုက်ရန် မေ့လျော့ခြင်းနှင့် မလုံခြုံမှု။"
+            },
+            {
+                name: "King of Pentacles", mmName: "ဒင်္ဂါး ဘုရင်", suit: "Pentacles", numeral: "King",
+                planet: "မြေဓာတ်၏ မီးဓာတ်", element: "Earth", zodiac: "ပြိဿရာသီ",
+                yesNoUpright: "Yes", yesNoReversed: "No",
+                conceptUpright: "ကြီးမားသော စီးပွားရေးအောင်မြင်မှု၊ ကြွယ်ဝချမ်းသာမှု၊ တည်ငြိမ်ခိုင်မာသော ခေါင်းဆောင်မှုနှင့် စိတ်ချရသော စောင့်ရှောက်မှု။",
+                conceptReversed: "လောဘကြီးခြင်း၊ ပစ္စည်းဥစ္စာကိုသာ ဦးစားပေးလွန်းခြင်းနှင့် ခေါင်းမာတင်းကျပ်ခြင်း။"
+            }
+        ];
+
+        /* =====================================================================
+           3. STATE & DOM REFERENCES
+           ===================================================================== */
+        let selectedCount = 1;
+        let currentReading = []; // Array of { card, isReversed, isFlipped }
+
+        const modePills = document.querySelectorAll('.mode-pill');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const revealAllBtn = document.getElementById('revealAllBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const statusPrompt = document.getElementById('statusPrompt');
+        const cardStage = document.getElementById('cardStage');
+        const idleTopCard = document.getElementById('idleTopCard');
+
+        // Modal Elements
+        const detailModal = document.getElementById('detailModal');
+        const modalPanel = document.getElementById('modalPanel');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalArcana = document.getElementById('modalArcana');
+        const modalOrientationBadge = document.getElementById('modalOrientationBadge');
+        const modalCardTitle = document.getElementById('modalCardTitle');
+        const modalCardNameMM = document.getElementById('modalCardNameMM');
+        const modalPlanet = document.getElementById('modalPlanet');
+        const modalElement = document.getElementById('modalElement');
+        const modalZodiac = document.getElementById('modalZodiac');
+        const modalYesNo = document.getElementById('modalYesNo');
+        const modalConcept = document.getElementById('modalConcept');
+
+        /* =====================================================================
+           4. INLINE SVG ART GENERATORS (CARD BACK & SUIT EMBLEMS)
+           ===================================================================== */
+        function createCardBackSVG() {
+            return `
+                <div class="w-full h-full rounded-lg border border-[#d4af37]/60 flex items-center justify-center relative overflow-hidden p-2">
+                    <div class="absolute inset-1.5 border border-[#d4af37]/25 rounded-md pointer-events-none"></div>
+                    <svg viewBox="0 0 120 200" class="w-full h-full opacity-90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goldGradBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f3e5ab"/>
+                                <stop offset="50%" stop-color="#d4af37"/>
+                                <stop offset="100%" stop-color="#997a15"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Corner Stars -->
+                        <path d="M18 22 L20 26 L24 28 L20 30 L18 34 L16 30 L12 28 L16 26 Z" fill="url(#goldGradBack)"/>
+                        <path d="M102 22 L104 26 L108 28 L104 30 L102 34 L100 30 L96 28 L100 26 Z" fill="url(#goldGradBack)"/>
+                        <path d="M18 166 L20 170 L24 172 L20 174 L18 178 L16 174 L12 172 L16 170 Z" fill="url(#goldGradBack)"/>
+                        <path d="M102 166 L104 170 L108 172 L104 174 L102 178 L100 174 L96 172 L100 170 Z" fill="url(#goldGradBack)"/>
+                        <!-- Celestial Diamond & Rings -->
+                        <circle cx="60" cy="100" r="38" stroke="url(#goldGradBack)" stroke-width="0.8" stroke-dasharray="2 2"/>
+                        <circle cx="60" cy="100" r="28" stroke="url(#goldGradBack)" stroke-width="1"/>
+                        <polygon points="60,46 88,100 60,154 32,100" stroke="url(#goldGradBack)" stroke-width="0.9"/>
+                        <!-- Central Sunburst Star -->
+                        <path d="M60 76 L64 94 L82 100 L64 106 L60 124 L56 106 L38 100 L56 94 Z" fill="url(#goldGradBack)" fill-opacity="0.22" stroke="url(#goldGradBack)" stroke-width="0.9"/>
+                        <circle cx="60" cy="100" r="5" fill="url(#goldGradBack)"/>
+                        <!-- Crescent Moons -->
+                        <path d="M52 38 A10 10 0 1 0 68 38 A8 8 0 1 1 52 38 Z" fill="url(#goldGradBack)"/>
+                        <path d="M52 162 A10 10 0 1 1 68 162 A8 8 0 1 0 52 162 Z" fill="url(#goldGradBack)"/>
+                    </svg>
+                </div>
+            `;
+        }
+
+        function createSuitEmblemSVG(suit) {
+            if (suit === "Wands") {
+                return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                    <path d="M32 54 L32 10" stroke="#d4af37" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M32 10 C25 18 25 25 32 30 C39 25 39 18 32 10 Z" fill="#d4af37" fill-opacity="0.28" stroke="#f3e5ab" stroke-width="1.2"/>
+                    <path d="M32 22 C22 20 18 28 24 34" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M32 22 C42 20 46 28 40 34" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="32" cy="10" r="2.2" fill="#f3e5ab"/>
+                </svg>`;
+            }
+            if (suit === "Cups") {
+                return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                    <path d="M18 16 H46 C46 31 39 38 32 38 C25 38 18 31 18 16 Z" fill="#d4af37" fill-opacity="0.22" stroke="#f3e5ab" stroke-width="1.5"/>
+                    <path d="M32 38 V52" stroke="#d4af37" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M22 52 H42" stroke="#f3e5ab" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M32 8 C34 11 36 12 36 14" stroke="#f3e5ab" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>`;
+            }
+            if (suit === "Swords") {
+                return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                    <path d="M32 8 L36 38 H28 L32 8 Z" fill="#d4af37" fill-opacity="0.22" stroke="#f3e5ab" stroke-width="1.4"/>
+                    <path d="M18 38 H46" stroke="#f3e5ab" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M32 38 V52" stroke="#d4af37" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="32" cy="54" r="2.6" fill="#f3e5ab"/>
+                </svg>`;
+            }
+            if (suit === "Pentacles") {
+                return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                    <circle cx="32" cy="32" r="20" fill="#d4af37" fill-opacity="0.16" stroke="#f3e5ab" stroke-width="1.5"/>
+                    <polygon points="32,14 37.5,27 51,27 40,35.5 44,49 32,41 20,49 24,35.5 13,27 26.5,27" stroke="#d4af37" stroke-width="1.4" fill="#d4af37" fill-opacity="0.18"/>
+                </svg>`;
+            }
+            // Major Arcana Celestial Emblem
+            return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                <circle cx="32" cy="32" r="21" stroke="#d4af37" stroke-width="0.9" stroke-dasharray="2 2"/>
+                <path d="M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5 Z" fill="#d4af37" fill-opacity="0.26" stroke="#f3e5ab" stroke-width="1.3"/>
+                <circle cx="32" cy="32" r="5" fill="#f3e5ab"/>
+            </svg>`;
+        }
+
+        // Inject idle deck top card back art
+        idleTopCard.innerHTML = createCardBackSVG();
+
+        /* =====================================================================
+           5. SHUFFLE & DRAW LOGIC (FISHER-YATES)
+           ===================================================================== */
+        function shuffleDeck(array) {
+            const deck = [...array];
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            return deck;
+        }
+
+        function dealReading() {
+            const shuffled = shuffleDeck(TAROT_DECK);
+            const drawn = shuffled.slice(0, selectedCount);
+
+            currentReading = drawn.map(card => ({
+                card,
+                isReversed: Math.random() < 0.5, // 50/50 Upright or Reversed
+                isFlipped: false
+            }));
+
+            renderCards();
+
+            revealAllBtn.classList.remove('hidden');
+            resetBtn.classList.remove('hidden');
+            statusPrompt.textContent = "ကတ်တစ်ချပ်ချင်းစီကို နှိပ်၍ လှန်ကြည့်ပါ။ လှန်ပြီးသားကတ်ကို ထပ်နှိပ်ပါက အသေးစိတ်အဓိပ္ပာယ်ကို မြန်မာလို ဖတ်ရှုနိုင်ပါသည်။";
+        }
+
+        function renderCards() {
+            cardStage.innerHTML = '';
+
+            currentReading.forEach((item, index) => {
+                const slot = document.createElement('div');
+                slot.className = 'card-slot';
+                slot.style.animationDelay = `${index * 0.12}s`;
+                slot.dataset.index = index;
+
+                // Rotate the ENTIRE card face content 180deg if reversed
+                const rotatedClass = item.isReversed ? 'card-face-rotated' : '';
+
+                slot.innerHTML = `
+                    <div class="card-inner">
+                        <!-- Face Down Back -->
+                        <div class="card-face card-back">
+                            ${createCardBackSVG()}
+                        </div>
+
+                        <!-- Face Up Front (Clean minimal face with 180deg visual rotation if reversed) -->
+                        <div class="card-face card-front">
+                            <div class="w-full h-full rounded-lg border border-[#d4af37]/50 flex flex-col items-center justify-between p-2.5 sm:p-3 ${rotatedClass}">
+                                <!-- Top Numeral & Suit -->
+                                <div class="w-full flex items-center justify-between text-[10px] font-cinzel tracking-[0.18em] text-[#d4af37]/90">
+                                    <span>${item.card.numeral}</span>
+                                    <span class="opacity-80">${item.card.suit === 'Major' ? '✦' : item.card.suit.toUpperCase()}</span>
+                                </div>
+
+                                <!-- Center Emblem -->
+                                <div class="flex flex-col items-center justify-center flex-1 gap-2">
+                                    ${createSuitEmblemSVG(item.card.suit)}
+                                    <div class="gold-divider w-16 mt-1"></div>
+                                </div>
+
+                                <!-- Clean Card Title -->
+                                <div class="text-center w-full">
+                                    <div class="font-cinzel text-xs sm:text-[13px] font-semibold text-[#f3e5ab] tracking-wide leading-tight">
+                                        ${item.card.name}
+                                    </div>
+                                    <div class="tap-detail-hint font-myanmar text-[9px] text-[#d4af37]/80 mt-1 opacity-0 transition-opacity">
+                                        ${item.isReversed ? 'ပြောင်းပြန် • နှိပ်ကြည့်ရန်' : 'အတည့် • နှိပ်ကြည့်ရန်'}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                slot.addEventListener('click', () => handleCardClick(index, slot));
+                cardStage.appendChild(slot);
+            });
+        }
+
+        function handleCardClick(index, slotElement) {
+            const item = currentReading[index];
+            if (!item) return;
+
+            if (!item.isFlipped) {
+                // First click: Flip the card
+                item.isFlipped = true;
+                slotElement.classList.add('flipped');
+
+                // Check if all cards are flipped
+                const allFlipped = currentReading.every(c => c.isFlipped);
+                if (allFlipped) {
+                    revealAllBtn.classList.add('hidden');
+                    statusPrompt.textContent = "ကတ်အားလုံး လှန်ပြီးပါပြီ။ အသေးစိတ် မြန်မာအဓိပ္ပာယ်ကို ကြည့်ရန် မည်သည့်ကတ်ကိုမဆို ထပ်နှိပ်ပါ။";
+                }
+            } else {
+                // Subsequent click: Open Burmese Detail Modal
+                openDetailModal(item);
+            }
+        }
+
+        function revealAllCards() {
+            const slots = cardStage.querySelectorAll('.card-slot');
+            slots.forEach((slot, idx) => {
+                if (!currentReading[idx].isFlipped) {
+                    setTimeout(() => {
+                        currentReading[idx].isFlipped = true;
+                        slot.classList.add('flipped');
+                    }, idx * 140);
+                }
+            });
+            revealAllBtn.classList.add('hidden');
+            statusPrompt.textContent = "ကတ်အားလုံး လှန်ပြီးပါပြီ။ အသေးစိတ် မြန်မာအဓိပ္ပာယ်ကို ကြည့်ရန် မည်သည့်ကတ်ကိုမဆို ထပ်နှိပ်ပါ။";
+        }
+
+        function resetReading() {
+            currentReading = [];
+            revealAllBtn.classList.add('hidden');
+            resetBtn.classList.add('hidden');
+            statusPrompt.textContent = "ကတ်အရေအတွက် (၁ မှ ၅) ကို ရွေးချယ်ပြီး Shuffle & Draw ခလုတ်ကို နှိပ်ပါ။";
+            cardStage.innerHTML = `
+                <div id="idleDeck" class="flex flex-col items-center justify-center opacity-95 transition-all duration-500">
+                    <div class="relative w-[165px] h-[278px] sm:w-[185px] sm:h-[310px]">
+                        <div class="absolute inset-0 rounded-xl gold-border bg-[#12091f] translate-x-2.5 translate-y-2 opacity-40"></div>
+                        <div class="absolute inset-0 rounded-xl gold-border bg-[#12091f] -translate-x-2 translate-y-1 opacity-60"></div>
+                        <div class="card-face card-back rounded-xl relative w-full h-full">
+                            ${createCardBackSVG()}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           6. BURMESE DETAIL MODAL LOGIC
+           ===================================================================== */
+        function openDetailModal(item) {
+            const { card, isReversed } = item;
+
+            modalArcana.textContent = SUIT_LABEL_MM[card.suit] || "မေဂျာ အာကာနာ";
+            modalCardTitle.textContent = card.name;
+            modalCardNameMM.textContent = `${card.mmName} (${isReversed ? 'ပြောင်းပြန်' : 'အတည့်'})`;
+
+            // Orientation Badge Styling
+            modalOrientationBadge.textContent = isReversed ? 'ပြောင်းပြန်' : 'အတည့်';
+            if (isReversed) {
+                modalOrientationBadge.className = 'font-myanmar text-[11px] px-2.5 py-0.5 rounded-full border font-medium border-rose-400/50 text-rose-200 bg-rose-950/50';
+            } else {
+                modalOrientationBadge.className = 'font-myanmar text-[11px] px-2.5 py-0.5 rounded-full border font-medium border-[#d4af37]/60 text-[#f3e5ab] bg-[#d4af37]/15';
+            }
+
+            // Burmese Astrological & Reading Details
+            modalPlanet.textContent = card.planet;
+            modalElement.textContent = ELEMENT_MM[card.element] || card.element;
+            modalZodiac.textContent = card.zodiac;
+
+            const yesNoKey = isReversed ? card.yesNoReversed : card.yesNoUpright;
+            modalYesNo.textContent = YES_NO_MM[yesNoKey] || yesNoKey;
+            modalYesNo.className = yesNoKey === "Yes"
+                ? "text-sm font-semibold text-emerald-300"
+                : yesNoKey === "No"
+                    ? "text-sm font-semibold text-rose-300"
+                    : "text-sm font-semibold text-amber-200";
+
+            modalConcept.textContent = isReversed ? card.conceptReversed : card.conceptUpright;
+
+            // Animate Open
+            detailModal.classList.remove('hidden');
+            detailModal.classList.add('flex');
+            requestAnimationFrame(() => {
+                detailModal.classList.remove('opacity-0');
+                modalPanel.classList.remove('scale-95', 'opacity-0');
+                modalPanel.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeDetailModal() {
+            detailModal.classList.add('opacity-0');
+            modalPanel.classList.remove('scale-100', 'opacity-100');
+            modalPanel.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                detailModal.classList.add('hidden');
+                detailModal.classList.remove('flex');
+            }, 260);
+        }
+
+        /* =====================================================================
+           7. EVENT LISTENERS
+           ===================================================================== */
+        modePills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                modePills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                selectedCount = parseInt(pill.dataset.count, 10);
+            });
+        });
+
+        shuffleBtn.addEventListener('click', dealReading);
+        revealAllBtn.addEventListener('click', revealAllCards);
+        resetBtn.addEventListener('click', resetReading);
+        closeModalBtn.addEventListener('click', closeDetailModal);
+
+        detailModal.addEventListener('click', (e) => {
+            if (e.target === detailModal) closeDetailModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) {
+                closeDetailModal();
+            }
+        });
+
+        /* =====================================================================
+           8. AMBIENT GOLDEN STARFIELD CANVAS
+           ===================================================================== */
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.floor((canvas.width * canvas.height) / 14000);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.4 + 0.3,
+                    alpha: Math.random() * 0.7 + 0.2,
+                    speed: Math.random() * 0.012 + 0.004,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(star => {
+                star.phase += star.speed;
+                const currentAlpha = star.alpha * (0.55 + 0.45 * Math.sin(star.phase));
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(243, 229, 171, ${currentAlpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateStars);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            animateStars();
+        };
+    </script>
+</body>
+</html>
